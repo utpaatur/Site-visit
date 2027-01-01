@@ -1,0 +1,80 @@
+:root {
+  color-scheme: light dark;
+  --back: #f4f5f6; --card: #ffffff; --text: #1b1e21; --soft: #555d66; --line: #b9c0c7;
+  --main: #24587a; --on-main: #ffffff; --danger: #a3261c; --on-danger: #ffffff;
+  --bar: 56px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --back: #121416; --card: #1f2327; --text: #eef0f2; --soft: #adb5bd; --line: #545c65;
+    --main: #8ec5e6; --on-main: #0d1b25; --danger: #ffb0a6; --on-danger: #2b0603;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding: 72px 0 96px; }
+[hidden] { display: none !important; }
+body { background: var(--back); color: var(--text); font: 17px/1.4 -apple-system, system-ui, sans-serif; }
+h1 { font-size: 24px; line-height: 1.25; overflow-wrap: anywhere; }
+h2 { font-size: 19px; display: flex; justify-content: space-between; margin: 12px 0 8px; }
+.hint { color: var(--soft); }
+.label { font-weight: 600; }
+
+#app { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+#problem { position: sticky; top: 0; z-index: 2; padding: 12px 16px; padding-top: calc(12px + env(safe-area-inset-top)); background: var(--danger); color: var(--on-danger); }
+
+main { flex: 1; width: 100%; max-width: 640px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+main:first-child { padding-top: calc(24px + env(safe-area-inset-top)); }
+header, nav { position: sticky; z-index: 1; display: flex; align-items: center; gap: 8px; background: var(--back); }
+header { top: 0; min-height: var(--bar); padding: env(safe-area-inset-top) 8px 0; justify-content: space-between; border-bottom: 1px solid var(--line); }
+header button { border: 0; background: none; color: var(--main); padding: 0 8px; white-space: nowrap; }
+header p { min-width: 0; text-align: center; line-height: 1.25; }
+header strong, header span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+nav { bottom: 0; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+nav button { flex: 1; }
+
+button, input, select, textarea {
+  font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+}
+button { min-height: 52px; padding: 8px 12px; cursor: pointer; touch-action: manipulation; }
+button:disabled { opacity: .45; }
+button.primary, button[aria-pressed="true"] { background: var(--main); border-color: var(--main); color: var(--on-main); font-weight: 600; }
+button.danger { background: var(--danger); border-color: var(--danger); color: var(--on-danger); font-weight: 600; }
+button.danger-text { width: 100%; color: var(--danger); }
+input[type="text"], textarea { display: block; width: 100%; min-height: 52px; padding: 12px; }
+textarea { resize: vertical; }
+:focus-visible, .select:focus-within { outline: 3px solid var(--main); outline-offset: 2px; }
+h1:focus-visible { outline: none; }
+
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.choices > :only-child { grid-column: 1 / -1; }
+.field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.tick { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.tick input { appearance: none; -webkit-appearance: none; flex: none; width: 28px; height: 28px; border: 2px solid var(--soft); border-radius: 6px; }
+.tick input:checked { background: var(--main); border-color: var(--main); }
+.tick input:checked::after { content: "✓"; display: block; text-align: center; line-height: 24px; font-weight: 700; color: var(--on-main); }
+/* The text is drawn by a span, so that a long choice wraps. The real select lies invisible on top. */
+.select { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 8px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.select::after { content: "▾"; }
+.select select { position: absolute; inset: 0; width: 100%; opacity: 0; }
+.two-taps { display: flex; flex-direction: column; gap: 8px; }
+[role="alert"] { color: var(--danger); font-weight: 600; }
+#problem[role="alert"] { color: var(--on-danger); }
+
+.rows { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.row { width: 100%; display: flex; flex-direction: column; gap: 2px; text-align: left; overflow-wrap: anywhere; }
+.row > :empty { display: none; }
+.missing { color: var(--soft); font-style: italic; }
+.version { margin-top: auto; text-align: center; }
+
+/* The question fills the upper half of the screen, so the answer buttons start in the lower half. */
+.question { min-height: calc(50vh - var(--bar) - 16px); min-height: calc(50dvh - var(--bar) - 16px); display: flex; flex-direction: column; gap: 12px; }
+.given { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+.given button { text-align: left; }
+.given p, .given button { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.private { border-top: 1px solid var(--line); padding-top: 16px; }
+
+dialog { width: 100%; max-width: 640px; margin: auto auto 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); border: 0; border-radius: 16px 16px 0 0; background: var(--back); color: var(--text); }
+dialog[open] { display: flex; flex-direction: column; gap: 8px; }
+dialog::backdrop { background: rgb(0 0 0 / .5); }
+.jump { display: flex; justify-content: space-between; align-items: center; }
