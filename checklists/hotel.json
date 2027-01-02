@@ -1,0 +1,97 @@
+{
+  "type": "hotel",
+  "name": "Hotel",
+  "version": "hotel v1",
+  "addons": [
+    { "id": "air-threat", "name": "Air threat" }
+  ],
+  "sources": {
+    "OSAC": {"name": "AHLA/OSAC Hotel Security and Safety Assessment Form, 2014", "link": "https://www.ahla.com/sites/default/files/ahla-osac_hotel_assessment_form_2014.pdf"},
+    "UK": {"name": "NaCTSO, Counter terrorism protective security advice for hotels and restaurants (withdrawn)", "link": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/934414/_Withdrawn__Hotels_Restaurants_Reviewed.pdf"},
+    "MBS": {"name": "HOTREC MBS fire safety guide for hotels, 2010", "link": "https://www.horesta.dk/media/2242/mbs-dansk-udgave-maj-2010.pdf"},
+    "LOCK": {"name": "ProtectUK, Evacuation, invacuation, lockdown, protected spaces", "link": "https://www.protectuk.police.uk/evacuation-invacuation-lockdown-protected-spaces"},
+    "ISOS": {"name": "International SOS, Hotel safety guide, 2018", "link": "https://gisf.ngo/wp-content/uploads/2020/02/2278-ISOS-2018-Hotel-Safety-A-Guide-to-Staying-Safe-for-Employers-and-Travellers.pdf"},
+    "DSNS": {"name": "State Emergency Service letter on simple shelters, 2022", "link": "https://osvita.ua/legislation/Ser_osv/86706/"},
+    "OWN": {"name": "Own practice"}
+  },
+  "sections": [
+    { "name": "Site", "items": [
+      {"id": "H-S1", "depth": "quick", "how": "see", "type": "text", "text": "Sites nearby that put the hotel at risk (government, military, energy, rail): type and distance", "sources": ["ISOS 02b"]},
+      {"id": "H-S2", "depth": "quick", "how": "see", "type": "yn", "text": "Something stops a vehicle from reaching the entrance or lobby glass", "sources": ["OSAC E2", "UK 4"]},
+      {"id": "H-S3", "depth": "quick", "how": "measure", "type": "num", "unit": "m", "text": "Distance from the nearest public parking to the façade (yardstick: 30 m)", "sources": ["UK 4"]},
+      {"id": "H-S4", "depth": "full", "how": "see", "type": "text", "text": "Approach roads: how many, and where they could be blocked", "sources": ["OWN"]},
+      {"id": "H-S5", "depth": "full", "how": "see", "type": "yn", "text": "A fire engine can reach the building", "sources": ["MBS B1"]},
+      {"id": "H-S6", "depth": "full", "how": "see", "type": "yn", "text": "Outside areas are lit after dark", "sources": ["OSAC E3", "MBS L10"]}
+    ] },
+    { "name": "Access", "items": [
+      {"id": "H-A1", "depth": "quick", "how": "see", "type": "num", "unit": "entrances", "text": "Public entrances that are open, and whether they are watched", "sources": ["OSAC E4"]},
+      {"id": "H-A2", "depth": "quick", "how": "see", "type": "yn", "text": "Bag or ID check at the entrance", "sources": ["UK D"]},
+      {"id": "H-A3", "depth": "quick", "how": "see", "type": "yn", "text": "Key card needed for guest floors, in lift and stairs", "sources": ["OSAC E7"]},
+      {"id": "H-A4", "depth": "quick", "how": "see", "type": "yn", "text": "A side, service or garage entrance can be used for a quiet arrival", "sources": ["OWN"]},
+      {"id": "H-A5", "depth": "quick", "how": "see", "type": "text", "text": "Own vehicle: where it parks, who controls it, how it gets out", "sources": ["OSAC E2"]},
+      {"id": "H-A6", "depth": "full", "how": "see", "type": "yn", "text": "The loading dock has its own controlled access", "sources": ["OSAC E2", "UK B"]},
+      {"id": "H-A7", "depth": "full", "how": "see", "type": "yn", "text": "Staff wear ID, and strangers in staff areas are stopped", "sources": ["UK B"]},
+      {"id": "H-A8", "depth": "full", "how": "ask", "type": "yn", "text": "Master keys are audited and room entries logged", "sources": ["OSAC E2"]},
+      {"id": "H-A9", "depth": "full", "how": "test", "type": "yn", "text": "The front desk does not say room numbers aloud or confirm a guest to a caller", "sources": ["ISOS 02", "OWN"]}
+    ] },
+    { "name": "Guards and systems", "items": [
+      {"id": "H-G1", "depth": "quick", "how": "see", "type": "text", "text": "Security staff: number, position, armed or not", "sources": ["OSAC E4"]},
+      {"id": "H-G2", "depth": "quick", "how": "see", "type": "yn", "text": "Cameras cover entrances, parking and guest floors", "sources": ["OSAC E2"]},
+      {"id": "H-G3", "depth": "full", "how": "ask", "type": "yn", "text": "Cameras are watched live, and recordings kept (yardstick: 30 days)", "sources": ["OSAC E2", "UK C"]},
+      {"id": "H-G4", "depth": "full", "how": "ask", "type": "yn", "text": "Guards and patrols around the clock", "sources": ["OSAC E4"]},
+      {"id": "H-G5", "depth": "full", "how": "ask", "type": "yn", "text": "Written plans for armed attack and bomb threat", "sources": ["OSAC E11"]},
+      {"id": "H-G6", "depth": "full", "how": "ask", "type": "text", "text": "Events or other high-profile guests during the stay", "sources": ["OSAC E4"]},
+      {"id": "H-G7", "depth": "full", "how": "ask", "type": "text", "text": "\"What happened the last time you had an incident here?\"", "sources": ["OWN"]},
+      {"id": "H-G8", "depth": "full", "how": "test", "type": "yn", "text": "The internal emergency number is answered", "sources": ["OSAC E4"]},
+      {"id": "H-G9", "depth": "full", "how": "ask", "type": "yn", "text": "Entrances can be locked quickly in an attack, and staff know who decides", "sources": ["LOCK"]},
+      {"id": "H-G10", "depth": "full", "how": "ask", "type": "yn", "text": "Staff are background checked before they are hired", "sources": ["UK E", "ISOS 02a"]}
+    ] },
+    { "name": "Fire", "items": [
+      {"id": "H-F1", "depth": "quick", "how": "see", "type": "yn", "text": "Two separate stairways from the guest floor", "sources": ["MBS B3", "OSAC C"]},
+      {"id": "H-F2", "depth": "quick", "how": "test", "type": "yn", "text": "One stairway walked all the way out: clear and unlocked", "sources": ["OSAC E2", "MBS B3"]},
+      {"id": "H-F3", "depth": "quick", "how": "see", "type": "yn", "text": "Smoke detectors in room and corridor", "sources": ["OSAC E1", "MBS S2"]},
+      {"id": "H-F4", "depth": "quick", "how": "see", "type": "yn", "text": "Sprinklers in rooms and public areas", "sources": ["OSAC E1", "MBS S5"]},
+      {"id": "H-F5", "depth": "quick", "how": "see", "type": "yn", "text": "Exit signs and emergency lighting", "sources": ["OSAC E2", "MBS B3"]},
+      {"id": "H-F6", "depth": "full", "how": "see", "type": "yn", "text": "Fire doors close by themselves and are not propped open", "sources": ["OSAC E2", "MBS L6"]},
+      {"id": "H-F7", "depth": "full", "how": "ask", "type": "yn", "text": "The alarm panel is watched at all times, with a direct line to the fire service", "sources": ["MBS L6", "MBS S2"]},
+      {"id": "H-F8", "depth": "full", "how": "document", "type": "yn", "text": "Fire certificate and inspection log shown", "sources": ["OSAC D", "MBS L2"]},
+      {"id": "H-F9", "depth": "full", "how": "ask", "type": "text", "text": "When the last evacuation drill was held", "sources": ["MBS L5"]},
+      {"id": "H-F10", "depth": "full", "how": "see", "type": "text", "text": "Assembly point: where, how far, and not in a car park", "sources": ["OSAC E1", "UK 10"]},
+      {"id": "H-F11", "depth": "full", "how": "see", "type": "yn", "text": "Carbon monoxide detectors where fuel is burned", "sources": ["OSAC E1"]}
+    ] },
+    { "name": "Room", "items": [
+      {"id": "H-R1", "depth": "quick", "how": "test", "type": "yn", "text": "Deadbolt, latch and peephole work", "sources": ["OSAC E6"]},
+      {"id": "H-R2", "depth": "quick", "how": "see", "type": "text", "text": "Windows: size, film, facing street or yard", "sources": ["UK 4"]},
+      {"id": "H-R3", "depth": "full", "how": "test", "type": "yn", "text": "Locks work on windows and balconies that can be reached from outside", "sources": ["OSAC E6", "UK 4"]},
+      {"id": "H-R4", "depth": "full", "how": "see", "type": "yn", "text": "The connecting-room door has a deadbolt", "sources": ["OSAC E6"]},
+      {"id": "H-R5", "depth": "full", "how": "measure", "type": "num", "unit": "m", "text": "Distance from room to stairway (yardstick: no dead end over 10 m)", "sources": ["OSAC E2"]},
+      {"id": "H-R6", "depth": "full", "how": "ask", "type": "yn", "text": "Adjoining rooms are available", "sources": ["OWN"]},
+      {"id": "H-R7", "depth": "full", "how": "see", "type": "yn", "text": "A meeting room can be locked for private use", "sources": ["OSAC E9"]}
+    ] },
+    { "name": "Power, water and signal", "items": [
+      {"id": "H-P1", "depth": "quick", "how": "see", "type": "yn", "text": "There is a generator, and what it runs", "sources": ["OSAC C"]},
+      {"id": "H-P2", "depth": "full", "how": "ask", "type": "num", "unit": "hours", "text": "Generator running time on a full tank", "sources": ["OSAC C"]},
+      {"id": "H-P3", "depth": "full", "how": "ask", "type": "text", "text": "Water reserve, and how long it lasts", "sources": ["OWN"]},
+      {"id": "H-P4", "depth": "quick", "how": "measure", "type": "text", "text": "Mobile signal per operator: lobby, room, basement", "sources": ["OWN"]},
+      {"id": "H-P5", "depth": "full", "how": "ask", "type": "text", "text": "Internet when the power is out, and any satellite link", "sources": ["OWN"]}
+    ] },
+    { "name": "Medical", "items": [
+      {"id": "H-M1", "depth": "quick", "how": "measure", "type": "num", "unit": "minutes", "text": "Drive time to the nearest hospital with surgery: driven, or from a map", "sources": ["OSAC F"]},
+      {"id": "H-M2", "depth": "quick", "how": "see", "type": "text", "text": "Where the defibrillator and trauma kit are", "sources": ["OSAC E5"]},
+      {"id": "H-M3", "depth": "full", "how": "ask", "type": "yn", "text": "Staff trained in first aid, and a doctor on call", "sources": ["OSAC E5"]},
+      {"id": "H-M4", "depth": "full", "how": "see", "type": "yn", "text": "A stretcher can be taken from room to ambulance, and lift size", "sources": ["OWN"]}
+    ] },
+    { "name": "Air threat", "addon": "air-threat", "items": [
+      {"id": "H-AT1", "depth": "quick", "how": "measure", "type": "num", "unit": "minutes", "text": "Walking time from the room to the shelter, and where it is", "sources": ["OWN"]},
+      {"id": "H-AT2", "depth": "quick", "how": "see", "type": "yn", "text": "The shelter has at least two exits (one is accepted for fewer than 50 people)", "sources": ["DSNS"]},
+      {"id": "H-AT3", "depth": "quick", "how": "see", "type": "yn", "text": "Inner spot on the guest floor with two walls to the outside and no glass", "sources": ["OWN", "LOCK"]},
+      {"id": "H-AT4", "depth": "quick", "how": "ask", "type": "text", "text": "How guests are told about air alerts, and in which language", "sources": ["OWN"]},
+      {"id": "H-AT5", "depth": "full", "how": "see", "type": "text", "text": "Shelter: ventilation, drinking water (yardstick: 2 litres per person per day), toilet, seating, backup light, mobile signal", "sources": ["DSNS", "LOCK"]},
+      {"id": "H-AT6", "depth": "full", "how": "ask", "type": "text", "text": "Shelter capacity (yardstick: 0.6 m² per person, 1 m² to sit or lie on the floor), and whether the public uses it too", "sources": ["DSNS"]},
+      {"id": "H-AT7", "depth": "full", "how": "ask", "type": "text", "text": "\"Last power cut: what worked, what stopped, for how long?\"", "sources": ["OWN"]},
+      {"id": "H-AT8", "depth": "full", "how": "ask", "type": "text", "text": "Generator fuel: where it is stored, how it is refilled", "sources": ["MBS S6"]},
+      {"id": "H-AT9", "depth": "full", "how": "see", "type": "text", "text": "Visible damage or repairs from earlier strikes", "sources": ["OWN"]},
+      {"id": "H-AT10", "depth": "full", "how": "ask", "type": "text", "text": "Entry, check-in and parking during curfew", "sources": ["OWN"]}
+    ] }
+  ]
+}

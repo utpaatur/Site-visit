@@ -1,0 +1,20 @@
+{
+  "id": "00000000-0000-4000-8000-000000000001",
+  "type": "hotel",
+  "checklist": "hotel v1",
+  "created": "2027-01-01T10:00:00.000Z",
+  "site": "Hotel Example",
+  "city": "Sampletown",
+  "district": "Old Harbour",
+  "depth": "full",
+  "addons": ["air-threat"],
+  "answers": {
+    "H-S3": [{ "value": 45, "how": "saw", "two": false, "detail": "", "time": "2027-01-01T10:01:00.000Z" }],
+    "H-F2": [
+      { "value": "partly", "how": "saw", "two": false, "detail": "Chairs on the second landing", "time": "2027-01-01T10:02:00.000Z" },
+      { "value": "yes", "how": "staff", "two": true, "detail": "", "time": "2027-01-01T10:03:00.000Z" }
+    ],
+    "H-AT4": [{ "value": "Loudspeaker, in English", "how": "staff", "two": false, "detail": "", "time": "2027-01-01T10:04:00.000Z" }]
+  },
+  "notes": { "H-F2": "Made-up private note" }
+}
