@@ -102,12 +102,12 @@ describe('app', { concurrency: 4 }, () => {
     await tap(page, 'Full');
     await tap(page, 'Done');
     await page.getByRole('button', { name: /^Bag or ID check/ }).tap();
-    await check(49);
+    await check(52);
 
     // A cold start from the start screen, still offline.
     await page.goto(server.url);
     const row = page.getByRole('button', { name: /Hotel Example/ });
-    await expect(row).toContainText('Full · 5 of 49');
+    await expect(row).toContainText('Full · 5 of 52');
 
     const [saved] = await savedVisits(page);
     for (const answers of Object.values(saved.answers)) {
@@ -159,6 +159,36 @@ describe('app', { concurrency: 4 }, () => {
     await expect(progress(page)).toHaveText('0 of 21');
   });
 
+  test('the overview shows every detail, also without an answer, and no private note', async (t) => {
+    const { page } = await openApp(t);
+    await newVisit(page);
+    await expect(page.locator('.answer')).toContainText('No names, phone numbers or room numbers');
+    await page.getByLabel('Answer').fill('Nothing nearby');
+    await page.getByLabel('Detail').fill('Walked around the block');
+    await page.getByLabel('Private note').fill('Made-up secret one');
+    await tap(page, 'Next');
+    await expect(question(page)).toHaveText(/^Something stops/);
+    await page.getByLabel('Detail').fill('Low wall, gap on the left');
+    await page.getByLabel('Private note').fill('Made-up secret two');
+    await expect(given(page)).toHaveText('Not checked');
+    await tap(page, 'Next');
+    await page.getByLabel('Answer in m').fill('45');
+    await page.getByLabel('Detail').fill('Paced out');
+    await tap(page, 'Add another answer');
+    await expect(page.getByLabel('Detail')).toHaveValue('');
+    await page.getByLabel('Detail').fill('The guard was not sure');
+    await tap(page, 'Overview');
+
+    const lines = (row) => page.locator('.rows li').nth(row).locator('span, strong');
+    await expect(lines(0)).toHaveText([/^Sites nearby/, 'Nothing nearby · Saw it · A2', 'Walked around the block']);
+    await expect(lines(1)).toHaveText([/^Something stops/, 'Not checked', 'Detail written, no answer chosen', 'Low wall, gap on the left']);
+    await expect(lines(2)).toHaveText([/^Distance from/, '45 m · Saw it · A2', 'Paced out',
+      'Detail written, no answer chosen', 'The guard was not sure']);
+    await expect(lines(3)).toHaveText([/^Public entrances/, 'Not checked']);
+    await expect(page.locator('main')).toContainText('2 of 21 answered. 19 not checked.');
+    await expect(page.locator('body')).not.toContainText('Made-up secret');
+  });
+
   test('the section list jumps to the first item not checked', async (t) => {
     const { page } = await openApp(t);
     await newVisit(page, { addon: true });
@@ -208,7 +238,7 @@ describe('app', { concurrency: 4 }, () => {
     await expect.poll(() => page.evaluate(() => caches.keys())).toEqual(['site-visit-9.9.9']);
     assert.deepEqual(await savedVisits(page), [oldVisit]);
 
-    await page.getByRole('button', { name: /Full · Air threat · 3 of 59/ }).tap();
+    await page.getByRole('button', { name: /Full · Air threat · 3 of 62/ }).tap();
     await tap(page, 'Overview');
     for (const part of ['45 m · Saw it · A2', 'Partly · Saw it · A2', 'Yes · Responsible staff · B2',
       'Loudspeaker, in English · Responsible staff · B3']) await expect(page.locator('main')).toContainText(part);
@@ -260,7 +290,7 @@ describe('app', { concurrency: 4 }, () => {
       await newVisit(page, { full: true, addon: true });
       const label = page.locator('.question .hint').first();
       const seen = [];
-      while (seen.length < 59) {
+      while (seen.length < 62) {
         if (seen.length) {
           await tap(page, 'Next');
           await expect(label).not.toHaveText(seen.at(-1));
@@ -268,9 +298,9 @@ describe('app', { concurrency: 4 }, () => {
         seen.push(await label.textContent());
         await look(seen.at(-1));
       }
-      assert.equal(new Set(seen).size, 59, 'an item came twice');
+      assert.equal(new Set(seen).size, 62, 'an item came twice');
       await page.locator('nav').getByRole('button', { name: 'Overview' }).tap();
-      await expect(page.locator('.missing')).toHaveCount(59);
+      await expect(page.locator('.missing')).toHaveCount(62);
       await look('overview');
       assert.deepEqual(faults, []);
     });

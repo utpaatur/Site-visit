@@ -1,11 +1,12 @@
 import {
-  YN, HOW, isStaff, grade, newAnswer, answersTo, isAnswered, valueText, sectionsFor, countAnswered, parseNumber,
+  YN, HOW, isStaff, grade, newAnswer, isAnswered, valueText, sectionsFor, countAnswered, parseNumber,
 } from './logic.js';
 import { allVisits, saveVisit, deleteVisit } from './store.js';
 
 const DEPTH = { quick: 'Quick', full: 'Full' };
 const METHOD = { see: 'See', measure: 'Measure', test: 'Test', ask: 'Ask', document: 'Document' };
 const NOT_CHECKED = 'Not checked';
+const NO_NAMES = 'No names, phone numbers or room numbers';
 
 const checklists = {};
 const visits = new Map();
@@ -174,6 +175,8 @@ function detailsScreen(title, visit, changed, doneLabel, done) {
   );
 }
 
+const answerLine = (item, answer) => `${valueText(item, answer)} · ${HOW[answer.how]} · ${grade(answer)}`;
+
 const howLabel = (how) => (how === 'staff' ? `${HOW.staff} (manager, security, engineer)` : HOW[how]);
 
 const topBar = (...more) => el('header', {}, button('‹ Visits', () => go('')), ...more);
@@ -217,7 +220,7 @@ function itemScreen(visit, itemId, active = 0) {
   function update() {
     progress.textContent = progressText(visit, items);
     const all = answers.includes(answer) ? answers : [...answers, answer];
-    const line = (a) => a.value === null ? NOT_CHECKED : `${valueText(item, a)} · ${HOW[a.how]} · ${grade(a)}`;
+    const line = (a) => (a.value === null ? NOT_CHECKED : answerLine(item, a));
     given.replaceChildren(...(all.length === 1
       ? [el('p', { className: 'hint' }, line(answer))]
       : all.map((a, i) => el('button', {
@@ -247,7 +250,7 @@ function itemScreen(visit, itemId, active = 0) {
       valueInput(item, answer, change),
       field('How do you know?', '', el('span', { className: 'select' }, howText, how)),
       two,
-      field('Detail', 'No names, phone numbers or room numbers',
+      field('Detail', NO_NAMES,
         textBox(answer.detail, (detail) => change({ detail }))),
       more, remove,
       el('div', { className: 'private' }, field('Private note', 'Stays on this phone',
@@ -269,7 +272,7 @@ function valueInput(item, answer, change) {
   if (item.type === 'yn') return choices('Answer', YN, answer.value, (value) => change({ value }), 'answer');
   if (item.type === 'text') {
     return el('div', { className: 'answer' },
-      field('Answer', '', textBox(answer.value ?? '', (text) => change({ value: text || null }))));
+      field('Answer', NO_NAMES, textBox(answer.value ?? '', (text) => change({ value: text || null }))));
   }
   const wrong = el('p', { role: 'alert', hidden: true }, 'Not saved. Use a plain number, such as 1500 or 2.5');
   return el('div', { className: 'answer' },
@@ -298,6 +301,13 @@ function jumpList(visit, sections, open) {
 
 // ---------- 4. Overview ----------
 
+// One answer and its detail. A detail can stand without an answer. Private notes are not shown.
+function overviewLines(item, answer) {
+  const detail = answer.detail ? el('span', { className: 'hint detail' }, answer.detail) : null;
+  if (answer.value !== null) return [el('strong', {}, answerLine(item, answer)), detail];
+  return detail && [el('strong', {}, 'Detail written, no answer chosen'), detail];
+}
+
 function overviewScreen(visit) {
   const sections = sectionsFor(checklists[visit.type], visit);
   const items = sections.flatMap((section) => section.items);
@@ -310,15 +320,11 @@ function overviewScreen(visit) {
       el('p', {}, `${progressText(visit, items)} answered. ${missing} not checked.`),
       sections.map((section) => el('section', {},
         el('h2', {}, el('span', {}, section.name), el('span', {}, progressText(visit, section.items))),
-        el('ul', { className: 'rows' }, section.items.map((item) => {
-          const answers = answersTo(visit, item);
-          return el('li', {}, button([
-            el('span', {}, item.text),
-            answers.length
-              ? answers.map((a) => el('strong', {}, `${valueText(item, a)} · ${HOW[a.how]} · ${grade(a)}`))
-              : el('span', { className: 'missing' }, NOT_CHECKED),
-          ], () => open(item), 'row'));
-        })))),
+        el('ul', { className: 'rows' }, section.items.map((item) => el('li', {}, button([
+          el('span', {}, item.text),
+          isAnswered(visit, item) ? null : el('span', { className: 'missing' }, NOT_CHECKED),
+          (visit.answers[item.id] ?? []).map((a) => overviewLines(item, a)),
+        ], () => open(item), 'row')))))),
       twoTaps('Delete visit',
         'This deletes the visit, all its answers and all its notes from this phone. There is no copy, and it cannot be undone.',
         'Delete for good', async () => {

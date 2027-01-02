@@ -21,9 +21,7 @@ export const grade = ({ how, two }) => GRADES[how][two && isStaff(how) ? 1 : 0];
 
 export const newAnswer = (item) => ({ value: null, how: HOW_FOR_ITEM[item.how], two: false, detail: '', time: null });
 
-export const answersTo = (visit, item) => (visit.answers[item.id] ?? []).filter((a) => a.value !== null);
-
-export const isAnswered = (visit, item) => answersTo(visit, item).length > 0;
+export const isAnswered = (visit, item) => (visit.answers[item.id] ?? []).some((a) => a.value !== null);
 
 export function valueText(item, { value }) {
   if (item.type === 'yn') return YN[value];

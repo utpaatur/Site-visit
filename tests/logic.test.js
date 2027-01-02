@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 import { grade, newAnswer, parseNumber, sectionsFor } from '../logic.js';
 
@@ -30,11 +31,11 @@ test('every checklist file is in the list and is well formed', () => {
   assert.equal(new Set(ids).size, ids.length, 'an ID is used twice');
 });
 
-test('hotel v1-draft has the agreed number of items', () => {
-  assert.equal(hotel.version, 'hotel v1-draft');
+test('hotel v1 has the agreed number of items', () => {
+  assert.equal(hotel.version, 'hotel v1');
   const count = (addon, depth) => hotel.sections.filter((s) => Boolean(s.addon) === addon)
     .flatMap((s) => s.items).filter((i) => !i.retired && (!depth || i.depth === depth)).length;
-  assert.deepEqual([count(false), count(false, 'quick')], [49, 21]);
+  assert.deepEqual([count(false), count(false, 'quick')], [52, 21]);
   assert.deepEqual([count(true), count(true, 'quick')], [10, 4]);
 });
 
@@ -72,4 +73,17 @@ test('the app code names no site type', () => {
   for (const file of ['index.html', 'app.js', 'logic.js', 'store.js', 'sw.js', 'manifest.webmanifest']) {
     for (const list of listed) assert.ok(!read(file).toLowerCase().includes(list.replace('.json', '')), file);
   }
+});
+
+test('version.js is raised when an app file or a checklist has changed', (t) => {
+  const git = (...args) => execFileSync('git', args, { cwd: new URL('..', import.meta.url), encoding: 'utf8', stdio: 'pipe' });
+  const works = (...args) => { try { git(...args); return true; } catch { return false; } };
+  if (!works('rev-parse', '--verify', 'origin/main^{commit}')) return t.skip('origin/main cannot be read, so there is nothing to compare with');
+  if (!works('cat-file', '-e', 'origin/main:version.js')) return t.skip('origin/main has no version.js yet, so there is nothing to compare with');
+
+  // The app files are the ones that sw.js keeps on the phone, and sw.js itself.
+  const [, list] = read('sw.js').match(/const FILES = \[(.*?)\]/s);
+  const files = [...list.matchAll(/'(.+?)'/g)].map(([, file]) => (file === './' ? 'index.html' : file));
+  const changed = git('diff', '--name-only', 'origin/main', '--', ...files, 'sw.js', 'checklists').split('\n').filter(Boolean);
+  assert.ok(!changed.length || changed.includes('version.js'), `raise version.js, because these changed: ${changed.join(', ')}`);
 });
